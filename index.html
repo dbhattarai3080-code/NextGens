@@ -1,4 +1,12 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextGens AI</title>
+
+<style>
 * {
   margin: 0;
   padding: 0;
@@ -9,70 +17,239 @@ body {
   font-family: Arial, sans-serif;
   background: #080b16;
   color: white;
-  min-height: 100vh;
 }
 
 header {
-  padding: 25px;
-  text-align: center;
+  padding: 22px;
   background: #11182b;
-  border-bottom: 1px solid #26334d;
+  border-bottom: 1px solid #26334e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-header h1 {
-  color: #70a5ff;
-  font-size: 32px;
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #65a5ff;
 }
 
-header p {
-  margin-top: 10px;
-  color: #b8c4d9;
+.logo span {
+  color: white;
+}
+
+nav {
+  color: #b6c4df;
+  font-size: 13px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: #65a5ff;
+}
+
+.hero p {
+  color: #9aa9c4;
+  line-height: 1.6;
 }
 
 .generator {
-  max-width: 650px;
-  margin: 70px auto;
-  padding: 30px;
   background: #11182b;
-  border: 1px solid #26334d;
+  border: 1px solid #293753;
   border-radius: 16px;
+  padding: 22px;
 }
 
 .generator h2 {
-  margin-bottom: 22px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 18px 0 9px;
+  color: #d7e3f8;
+  font-size: 14px;
+}
+
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  background: #080e1d;
+  color: white;
+  border: 1px solid #344563;
+  border-radius: 9px;
+  font-size: 15px;
 }
 
 textarea {
-  width: 100%;
-  height: 150px;
-  padding: 15px;
-  background: #080b16;
-  color: white;
-  border: 1px solid #34445f;
-  border-radius: 10px;
-  font-size: 16px;
+  height: 125px;
   resize: vertical;
+}
+
+select {
+  height: 48px;
 }
 
 button {
   width: 100%;
   padding: 15px;
-  margin-top: 18px;
-  background: #3978f6;
-  color: white;
+  margin-top: 23px;
   border: none;
-  border-radius: 10px;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#287bff,#8055ed);
+  color: white;
   font-size: 16px;
   font-weight: bold;
-  cursor: pointer;
 }
 
-button:hover {
-  background: #245ed0;
+button:active {
+  opacity: 0.8;
+}
+
+.preview {
+  margin-top: 25px;
+  padding: 35px 15px;
+  min-height: 170px;
+  background: #080e1d;
+  border: 1px dashed #465878;
+  border-radius: 12px;
+  text-align: center;
+  color: #9aa9c4;
+}
+
+.preview .symbol {
+  font-size: 42px;
+  margin-bottom: 12px;
 }
 
 #status {
-  margin-top: 20px;
-  color: #a9bad6;
+  margin-top: 18px;
+  color: #75b5ff;
   text-align: center;
+  line-height: 1.5;
 }
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #71819f;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NextGens<span> AI</span></div>
+  <nav>AI VIDEO STUDIO</nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Create Videos with <span>AI</span></h1>
+  <p>
+    Turn your imagination into videos.
+    Your creative journey starts here.
+  </p>
+</section>
+
+<section class="generator">
+
+  <h2>🎬 Video Generator</h2>
+
+  <label for="prompt">Describe your video</label>
+
+  <textarea id="prompt"
+  placeholder="Example: A futuristic city at sunset, flying cars and cinematic lighting..."></textarea>
+
+  <label for="style">Video Style</label>
+
+  <select id="style">
+    <option>Cinematic</option>
+    <option>Realistic</option>
+    <option>Anime</option>
+    <option>3D Animation</option>
+    <option>Cartoon</option>
+    <option>Documentary</option>
+  </select>
+
+  <label for="duration">Video Duration</label>
+
+  <select id="duration">
+    <option value="5">5 seconds</option>
+    <option value="10">10 seconds</option>
+    <option value="15">15 seconds</option>
+    <option value="30">30 seconds</option>
+  </select>
+
+  <button onclick="generateVideo()">
+    ✨ Generate Video
+  </button>
+
+  <div class="preview">
+    <div class="symbol">🎥</div>
+    <h3>Your Video Preview</h3>
+    <p style="margin-top:10px">
+      Your generated video will appear here.
+    </p>
+  </div>
+
+  <p id="status">
+    Ready to create something amazing?
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 NextGens AI | Imagine. Create. Innovate.
+</footer>
+
+<script>
+function generateVideo() {
+
+  const prompt = document
+    .getElementById("prompt").value.trim();
+
+  const style = document
+    .getElementById("style").value;
+
+  const duration = document
+    .getElementById("duration").value;
+
+  const status = document
+    .getElementById("status");
+
+  if (!prompt) {
+    status.innerText =
+      "Please describe your video first.";
+    return;
+  }
+
+  status.innerText =
+    "Your " + style + " video prompt (" +
+    duration + " seconds) is ready for AI integration. " +
+    "The video generation model is not connected yet.";
+}
+</script>
+
+</body>
+</html>
